@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HeroPlatformVisual } from "@/components/brand/hero-platform-visual";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { ServiceCard } from "@/components/sections/service-card";
@@ -31,13 +32,13 @@ export default async function HomePage({
 
   return (
     <>
-      <section className="section-space border-b border-[var(--color-border)] pb-12 sm:pb-16">
+      <section className="border-b border-[var(--color-border)] py-10 sm:py-14">
         <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(280px,420px)] lg:gap-14">
+          <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(280px,420px)] lg:gap-14">
             <div className="animate-fade-up space-y-8 lg:text-left">
-              <div className="space-y-4 text-center lg:text-left">
+              <div className="space-y-4 text-left">
                 <h1 className="text-display text-[var(--color-foreground)]">{dictionary.home.title}</h1>
-                <p className="text-body mx-auto max-w-xl text-[var(--color-muted-foreground)] lg:mx-0 lg:max-w-lg">
+                <p className="text-body max-w-xl text-[var(--color-muted-foreground)]">
                   {dictionary.home.description}
                 </p>
               </div>
@@ -48,47 +49,43 @@ export default async function HomePage({
                   </Link>
                 </Button>
                 <Button asChild variant="secondary" size="lg" className="w-full sm:w-auto">
-                  <Link className="justify-center" href={localizedPath(safeLocale, "/services")}>
+                  <Link className="justify-center" href="#services">
                     {dictionary.home.secondaryCta}
                   </Link>
                 </Button>
               </div>
             </div>
-            <section id="services" aria-labelledby="services-heading" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-              <h2 id="services-heading" className="sr-only">{dictionary.home.servicesTitle}</h2>
-              {serviceSlugs.map((slug) => {
-                const content = getServicePage(slug, safeLocale);
-                const service = dictionary.services.find((item) => item.slug === slug);
-                if (!service) return null;
-
-                return (
-                  <ServiceCard
-                    key={slug}
-                    slug={slug}
-                    icon={service.icon}
-                    title={content.title}
-                    description={content.description}
-                    detail={{
-                      href: localizedPath(safeLocale, `/services/${slug}`),
-                      label: content.detailLabel
-                    }}
-                  />
-                );
-              })}
-            </section>
-          </div>
-
-          <div className="mx-auto mt-14 grid max-w-4xl grid-cols-1 gap-px overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-border)] sm:grid-cols-3 animate-fade-in">
-            {dictionary.home.highlights.map((item) => (
-              <div key={item} className="flex gap-3 bg-[var(--color-surface)] p-5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary)]" />
-                <p className="text-body-sm text-[var(--color-muted-foreground)]">{item}</p>
-              </div>
-            ))}
+            <HeroPlatformVisual className="hidden min-w-0 lg:block" labels={dictionary.home.heroDiagram} />
           </div>
         </Container>
       </section>
 
+      <section id="services" className="section-space-tight border-b border-[var(--color-border)]">
+        <Container className="space-y-5">
+          <h2 className="text-display-sm">{dictionary.home.servicesTitle}</h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            {serviceSlugs.map((slug) => {
+              const content = getServicePage(slug, safeLocale);
+              const service = dictionary.services.find((item) => item.slug === slug);
+              if (!service) return null;
+
+              return (
+                <ServiceCard
+                  key={slug}
+                  slug={slug}
+                  icon={service.icon}
+                  title={content.title}
+                  description={content.description}
+                  detail={{
+                    href: localizedPath(safeLocale, `/services/${slug}`),
+                    label: content.detailLabel
+                  }}
+                />
+              );
+            })}
+          </div>
+        </Container>
+      </section>
       <section className="section-space-tight border-t border-[var(--color-border)]">
         <Container className="space-y-12">
           <SectionHeading
