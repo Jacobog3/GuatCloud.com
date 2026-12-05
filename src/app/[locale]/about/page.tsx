@@ -43,6 +43,9 @@ export default async function AboutPage({
                   {paragraph}
                 </p>
               ))}
+              <a className="text-body underline underline-offset-4" href={safeLocale === "es" ? "https://jacobogonzalez.com/es/" : "https://jacobogonzalez.com/"}>
+                {safeLocale === "es" ? "Ver el portafolio de Jacobo Gonzalez" : "View Jacobo Gonzalez’s portfolio"}
+              </a>
             </CardContent>
           </Card>
 

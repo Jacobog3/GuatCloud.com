@@ -169,22 +169,22 @@ export const dictionaries: Record<Locale, Dictionary> = {
     brandTagline: "Infraestructura cloud · DevOps",
     meta: {
       home: {
-        title: "GuatCloud | Infraestructura cloud, DevOps y automatización",
+        title: "Consultoría AWS y DevOps desde Guatemala",
         description:
           "Consultoría de infraestructura cloud, DevOps y automatización para equipos que necesitan una base más clara, segura y mantenible, con profundidad fuerte en AWS, Terraform y CI/CD."
       },
       services: {
-        title: "GuatCloud | Servicios de infraestructura cloud, AWS y DevOps",
+        title: "Servicios de AWS, Terraform y DevOps",
         description:
           "Servicios de infraestructura cloud, AWS, Terraform, CI/CD, seguridad y modernización con foco en implementación real dentro de cuentas, repositorios y pipelines."
       },
       about: {
-        title: "Sobre GuatCloud | Infraestructura cloud y DevOps",
+        title: "Sobre la consultora",
         description:
           "Firma boutique de infraestructura cloud y DevOps con práctica fuerte en AWS, enfocada en implementación, automatización y entornos que tu equipo puede operar sin depender de terceros."
       },
       contact: {
-        title: "Contacto GuatCloud",
+        title: "Contacto",
         description:
           "Conversemos sobre infraestructura cloud, AWS, Terraform, CI/CD, seguridad, modernización o entornos listos para IA."
       }
@@ -521,22 +521,22 @@ export const dictionaries: Record<Locale, Dictionary> = {
     brandTagline: "Cloud Infrastructure · DevOps",
     meta: {
       home: {
-        title: "GuatCloud | Cloud infrastructure, DevOps, and automation",
+        title: "AWS and DevOps Consulting from Guatemala",
         description:
           "Cloud infrastructure, DevOps, and automation consulting for teams that need a clearer, safer, more maintainable foundation, with strong depth in AWS, Terraform, and CI/CD."
       },
       services: {
-        title: "GuatCloud | Cloud infrastructure, AWS, and DevOps services",
+        title: "Cloud infrastructure, AWS, and DevOps services",
         description:
           "Cloud infrastructure, AWS, Terraform, CI/CD, security, modernization, and AI-ready environments with a hands-on implementation focus."
       },
       about: {
-        title: "About GuatCloud",
+        title: "About Our AWS and DevOps Practice",
         description:
           "A boutique cloud infrastructure and DevOps consulting firm with strong AWS depth, focused on implementation, automation, and environments your team can keep operating."
       },
       contact: {
-        title: "Contact GuatCloud",
+        title: "Contact",
         description:
           "Let’s talk about cloud infrastructure, AWS, Terraform, CI/CD, security, modernization, or AI-ready infrastructure."
       }

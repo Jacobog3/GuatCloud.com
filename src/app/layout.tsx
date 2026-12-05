@@ -62,7 +62,7 @@ const structuredData = {
       name: siteConfig.legalName,
       url: siteConfig.url,
       email: siteConfig.email,
-      founder: { "@type": "Person", name: siteConfig.founder },
+      founder: { "@type": "Person", name: siteConfig.founder, url: "https://jacobogonzalez.com/" },
       description: siteConfig.description,
       address: { "@type": "PostalAddress", addressCountry: "GT" }
     },

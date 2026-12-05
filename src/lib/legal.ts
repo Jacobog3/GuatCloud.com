@@ -232,21 +232,21 @@ export function getLegalMeta(locale: Locale, id: LegalPageId) {
   const meta = {
     es: {
       privacy: {
-        title: "Política de privacidad | GuatCloud",
+        title: "Política de privacidad",
         description: `Cómo tratamos los datos personales cuando te pones en contacto con GuatCloud a través de ${host}.`
       },
       terms: {
-        title: "Términos de uso | GuatCloud",
+        title: "Términos de uso",
         description: "Condiciones de uso del sitio web de GuatCloud."
       }
     },
     en: {
       privacy: {
-        title: "Privacy Policy | GuatCloud",
+        title: "Privacy Policy",
         description: `How GuatCloud processes personal data when you contact us via ${host}.`
       },
       terms: {
-        title: "Terms of Use | GuatCloud",
+        title: "Terms of Use",
         description: "Terms governing use of the GuatCloud website."
       }
     }

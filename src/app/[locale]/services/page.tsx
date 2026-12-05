@@ -4,6 +4,8 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { PageHero } from "@/components/sections/page-hero";
 import { ServiceCard } from "@/components/sections/service-card";
 import { getDictionary } from "@/lib/content";
+import { localizedPath } from "@/lib/paths";
+import { isServiceSlug } from "@/lib/service-pages";
 import { buildMetadata } from "@/lib/metadata";
 import { isLocale, type Locale } from "@/types/locale";
 
@@ -63,6 +65,10 @@ export default async function ServicesPage({
                 description={service.description}
                 bullets={service.bullets}
                 partnerLabel={service.partnerLabel}
+                detail={isServiceSlug(service.slug) ? {
+                  href: localizedPath(safeLocale, `/services/${service.slug}`),
+                  label: safeLocale === "es" ? `Ver detalles de ${service.title}` : `Explore ${service.title}`
+                } : undefined}
               />
             ))}
           </div>

@@ -1,11 +1,11 @@
 import { z } from "zod";
 
 const contactFields = {
-  name: z.string().min(2).max(80),
+  name: z.string().trim().min(2).max(80),
   email: z.string().email(),
   company: z.string().max(120).optional().or(z.literal("")),
-  service: z.string().min(2).max(120),
-  message: z.string().min(20).max(2000),
+  service: z.string().trim().min(2).max(120),
+  message: z.string().trim().min(20).max(2000),
   website: z.string().max(0).optional().or(z.literal(""))
 };
 
@@ -21,6 +21,7 @@ export type ContactFormValues = z.infer<ReturnType<typeof createContactFormSchem
 /** Server-side validation: honeypot + explicit consent. */
 export const contactApiSchema = z.object({
   ...contactFields,
+  website: z.string().max(2048).optional(),
   acceptPrivacy: z.literal(true)
 });
 

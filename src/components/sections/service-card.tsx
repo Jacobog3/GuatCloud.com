@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { ServiceGlyph } from "@/components/icons/service-glyph";
 import { Card, CardContent } from "@/components/ui/card";
@@ -11,6 +12,7 @@ type ServiceCardProps = {
   bullets?: string[];
   /** Plain-text partner label (e.g. AWS), not a trademark logo asset. */
   partnerLabel?: string;
+  detail?: { href: string; label: string };
 };
 
 export function ServiceCard({
@@ -19,7 +21,8 @@ export function ServiceCard({
   title,
   description,
   bullets,
-  partnerLabel
+  partnerLabel,
+  detail
 }: ServiceCardProps) {
   const useCustomGlyph = Boolean(slug);
 
@@ -63,6 +66,11 @@ export function ServiceCard({
             ))}
           </ul>
         ) : null}
+        {detail && (
+          <Link className="text-body-sm font-semibold underline underline-offset-4" href={detail.href}>
+            {detail.label}
+          </Link>
+        )}
       </CardContent>
     </Card>
   );

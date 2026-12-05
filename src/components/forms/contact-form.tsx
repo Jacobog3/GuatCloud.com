@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { createContactFormSchema, type ContactFormValues } from "@/lib/contact-schema";
 import { getDictionary } from "@/lib/content";
+import { siteConfig } from "@/lib/site";
 import { localizedPath } from "@/lib/paths";
 import type { Locale } from "@/types/locale";
 
@@ -161,6 +162,9 @@ export function ContactForm({ locale }: { locale: Locale }) {
               role="status"
             >
               {serverMessage}
+              {!isSuccess && (
+                <> <a className="underline" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></>
+              )}
             </p>
             <Button type="submit" size="lg" disabled={form.formState.isSubmitting}>
               {form.formState.isSubmitting ? "..." : copy.submit}

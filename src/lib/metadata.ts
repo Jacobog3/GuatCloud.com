@@ -26,9 +26,14 @@ export function buildMetadata(
   page: ContentPage,
   path: Extract<AppPath, "/" | "/services" | "/about" | "/contact">
 ): Metadata {
-  const dictionary = getDictionary(locale);
-  const data = dictionary.meta[page];
+  return createPageMetadata(locale, path, getDictionary(locale).meta[page]);
+}
 
+export function createPageMetadata(
+  locale: Locale,
+  path: AppPath,
+  data: { title: string; description: string }
+): Metadata {
   return {
     title: data.title,
     description: data.description,
@@ -54,27 +59,5 @@ export function buildMetadata(
 
 export function buildLegalMetadata(locale: Locale, id: LegalPageId): Metadata {
   const path: AppPath = id === "privacy" ? "/privacy" : "/terms";
-  const data = getLegalMeta(locale, id);
-
-  return {
-    title: data.title,
-    description: data.description,
-    alternates: alternates(locale, path),
-    robots: { index: true, follow: true },
-    openGraph: {
-      title: data.title,
-      description: data.description,
-      url: absoluteUrl(localizedPath(locale, path)),
-      siteName: siteConfig.name,
-      locale,
-      type: "website",
-      images: [`${siteConfig.url}/og-image.svg`]
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: data.title,
-      description: data.description,
-      images: [`${siteConfig.url}/og-image.svg`]
-    }
-  };
+  return createPageMetadata(locale, path, getLegalMeta(locale, id));
 }
