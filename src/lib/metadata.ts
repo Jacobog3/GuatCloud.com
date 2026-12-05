@@ -12,7 +12,8 @@ function alternates(locale: Locale, path: AppPath) {
     canonical: localizedPath(locale, path),
     languages: {
       es: localizedPath("es", path),
-      en: localizedPath("en", path)
+      en: localizedPath("en", path),
+      "x-default": localizedPath("es", path)
     }
   };
 }

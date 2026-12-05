@@ -204,9 +204,9 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     home: {
       eyebrow: "Infraestructura cloud · DevOps · Automatización",
-      title: "Infraestructura cloud más clara, estable y operable.",
+      title: "Consultoría AWS y DevOps desde Guatemala",
       description:
-        "GuatCloud ayuda a startups, pymes y equipos de producto a diseñar, desplegar, asegurar y mejorar entornos cloud con trabajo real en infraestructura, automatización y operación.",
+        "Diseñamos landing zones y modernizamos infraestructura en AWS. Implementamos Terraform y pipelines de CI/CD para que tu equipo pueda desplegar y operar cambios con claridad.",
       primaryCta: "Agendar consulta",
       secondaryCta: "Explorar servicios",
       highlightsTitle: "Encaja mejor si",
@@ -556,9 +556,9 @@ export const dictionaries: Record<Locale, Dictionary> = {
     },
     home: {
       eyebrow: "Cloud Infrastructure · DevOps · Automation",
-      title: "Clearer, more stable cloud infrastructure for growing teams.",
+      title: "AWS and DevOps consulting from Guatemala",
       description:
-        "GuatCloud helps startups, SMBs, and product teams design, ship, secure, and improve cloud environments through real work in infrastructure, automation, and operations.",
+        "We design AWS landing zones and modernize cloud infrastructure. We implement Terraform and CI/CD pipelines so your team can deploy and operate changes with clear ownership.",
       primaryCta: "Book a consultation",
       secondaryCta: "Explore services",
       highlightsTitle: "Best fit when",

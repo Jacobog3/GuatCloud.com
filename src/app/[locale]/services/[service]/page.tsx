@@ -29,7 +29,12 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function ServicePage({ params }: Props) {
-  const { locale, content } = await resolveService(params);
+  const { locale, service, content } = await resolveService(params);
+  const reference = service === "aws-consulting" ? "aws-portfolio" : "ecs-vs-eks";
+  const referencePath = locale === "es" ? `/es/projects/${reference}/` : `/projects/${reference}/`;
+  const referenceLabel = service === "aws-consulting"
+    ? (locale === "es" ? "Leer un caso de despliegue en AWS" : "Read an AWS deployment case study")
+    : (locale === "es" ? "Leer la guía de decisión ECS frente a EKS" : "Read the ECS versus EKS decision guide");
   const labels = locale === "es"
     ? {
         services: "Servicios",
@@ -60,6 +65,13 @@ export default async function ServicePage({ params }: Props) {
             <ul className="text-body list-disc space-y-2 pl-5 text-[var(--color-muted-foreground)]">
               {content.deliverables.map((item) => <li key={item}>{item}</li>)}
             </ul>
+          </div>
+          <div className="space-y-3 border-t border-[var(--color-border)] pt-6">
+            <h2 className="text-title">{content.exampleTitle}</h2>
+            <p className="text-body text-[var(--color-muted-foreground)]">{content.example}</p>
+            <Link className="text-body-sm font-semibold underline underline-offset-4" href={`https://jacobogonzalez.com${referencePath}`}>
+              {referenceLabel}
+            </Link>
           </div>
           <div className="flex flex-wrap gap-4">
             <Button asChild><Link href={localizedPath(locale, "/contact")}>{labels.contact}</Link></Button>

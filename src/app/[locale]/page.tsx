@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { HeroPlatformVisual } from "@/components/brand/hero-platform-visual";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { ServiceCard } from "@/components/sections/service-card";
@@ -8,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { buildMetadata } from "@/lib/metadata";
 import { getDictionary } from "@/lib/content";
 import { localizedPath } from "@/lib/paths";
+import { getServicePage, serviceSlugs } from "@/lib/service-pages";
 import { isLocale, type Locale } from "@/types/locale";
 
 export async function generateMetadata({
@@ -29,10 +29,6 @@ export default async function HomePage({
   const safeLocale: Locale = isLocale(locale) ? locale : "es";
   const dictionary = getDictionary(safeLocale);
 
-  const featuredServices = dictionary.home.featuredServiceSlugs
-    .map((slug) => dictionary.services.find((s) => s.slug === slug))
-    .filter((s): s is NonNullable<typeof s> => Boolean(s));
-
   return (
     <>
       <section className="section-space border-b border-[var(--color-border)] pb-12 sm:pb-16">
@@ -40,8 +36,6 @@ export default async function HomePage({
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(280px,420px)] lg:gap-14">
             <div className="animate-fade-up space-y-8 lg:text-left">
               <div className="space-y-4 text-center lg:text-left">
-                <span className="eyebrow">{dictionary.home.eyebrow}</span>
-                <p className="capability-strip">{dictionary.home.capabilityStrip}</p>
                 <h1 className="text-display text-[var(--color-foreground)]">{dictionary.home.title}</h1>
                 <p className="text-body mx-auto max-w-xl text-[var(--color-muted-foreground)] lg:mx-0 lg:max-w-lg">
                   {dictionary.home.description}
@@ -60,10 +54,28 @@ export default async function HomePage({
                 </Button>
               </div>
             </div>
-            <HeroPlatformVisual
-              className="animate-fade-in max-lg:mx-auto max-lg:max-w-md"
-              labels={dictionary.home.heroDiagram}
-            />
+            <section id="services" aria-labelledby="services-heading" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+              <h2 id="services-heading" className="sr-only">{dictionary.home.servicesTitle}</h2>
+              {serviceSlugs.map((slug) => {
+                const content = getServicePage(slug, safeLocale);
+                const service = dictionary.services.find((item) => item.slug === slug);
+                if (!service) return null;
+
+                return (
+                  <ServiceCard
+                    key={slug}
+                    slug={slug}
+                    icon={service.icon}
+                    title={content.title}
+                    description={content.description}
+                    detail={{
+                      href: localizedPath(safeLocale, `/services/${slug}`),
+                      label: content.detailLabel
+                    }}
+                  />
+                );
+              })}
+            </section>
           </div>
 
           <div className="mx-auto mt-14 grid max-w-4xl grid-cols-1 gap-px overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-border)] sm:grid-cols-3 animate-fade-in">
@@ -85,46 +97,14 @@ export default async function HomePage({
             description={dictionary.home.valueDescription}
           />
           <div className="grid gap-10 md:grid-cols-3">
-            {dictionary.home.valueItems.map((item, index) => (
+            {dictionary.home.valueItems.map((item) => (
               <div key={item.title} className="space-y-3">
-                <span className="text-3xl font-bold tabular-nums text-[color-mix(in_srgb,var(--color-primary)_46%,var(--color-muted-foreground))]">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
                 <h3 className="text-title text-[var(--color-foreground)]">
                   {item.title}
                 </h3>
                 <p className="fine-print">{item.description}</p>
               </div>
             ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="section-space">
-        <Container className="space-y-12">
-          <SectionHeading
-            eyebrow={dictionary.home.servicesEyebrow}
-            title={dictionary.home.servicesTitle}
-            description={dictionary.home.servicesDescription}
-          />
-          <div className="grid gap-6 sm:grid-cols-2">
-            {featuredServices.map((service) => (
-              <ServiceCard
-                key={service.slug}
-                slug={service.slug}
-                icon={service.icon}
-                title={service.title}
-                description={service.description}
-                partnerLabel={service.partnerLabel}
-              />
-            ))}
-          </div>
-          <div className="flex justify-center px-1 pt-2">
-            <Button asChild variant="secondary" size="lg" className="w-full max-w-md sm:w-auto sm:max-w-none">
-              <Link className="justify-center" href={localizedPath(safeLocale, "/services")}>
-                {dictionary.home.servicesViewAllCta}
-              </Link>
-            </Button>
           </div>
         </Container>
       </section>
