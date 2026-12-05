@@ -2,7 +2,7 @@ import Link from "next/link";
 import { HeroPlatformVisual } from "@/components/brand/hero-platform-visual";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { ServiceCard } from "@/components/sections/service-card";
+import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { buildMetadata } from "@/lib/metadata";
@@ -60,32 +60,53 @@ export default async function HomePage({
         </Container>
       </section>
 
-      <section id="services" className="section-space-tight border-b border-[var(--color-border)]">
+      <section id="services" className="scroll-mt-20 section-space-tight border-b border-[var(--color-border)]">
         <Container className="space-y-5">
-          <h2 className="text-display-sm">{dictionary.home.servicesTitle}</h2>
-          <div className="grid gap-4 md:grid-cols-2">
+          <h2 className="text-display-sm">{safeLocale === "es" ? "¿Qué necesitas resolver?" : "What do you need to solve?"}</h2>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {serviceSlugs.map((slug) => {
-              const content = getServicePage(slug, safeLocale);
-              const service = dictionary.services.find((item) => item.slug === slug);
-              if (!service) return null;
-
+              const service = getServicePage(slug, safeLocale);
               return (
-                <ServiceCard
+                <Link
                   key={slug}
-                  slug={slug}
-                  icon={service.icon}
-                  title={content.title}
-                  description={content.description}
-                  detail={{
-                    href: localizedPath(safeLocale, `/services/${slug}`),
-                    label: content.detailLabel
-                  }}
-                />
+                  href={localizedPath(safeLocale, `/services/${slug}`)}
+                  className="group flex min-w-0 items-start justify-between gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 hover:border-[var(--color-primary)] focus-visible:outline-2 focus-visible:outline-[var(--color-primary)]"
+                >
+                  <div className="space-y-2">
+                    <h3 className="text-title text-[var(--color-foreground)]">{service.situation}</h3>
+                    <p className="text-body-sm text-[var(--color-muted-foreground)]">{service.title}</p>
+                  </div>
+                  <ArrowUpRight className="mt-1 size-4 shrink-0 text-[var(--color-primary)]" aria-hidden />
+                </Link>
               );
             })}
+            <Link className="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-dashed border-[var(--color-border)] p-5 text-body-sm font-semibold hover:border-[var(--color-primary)]" href={localizedPath(safeLocale, "/services")}>
+              {dictionary.home.servicesViewAllCta}
+              <ArrowUpRight className="size-4 shrink-0 text-[var(--color-primary)]" aria-hidden />
+            </Link>
           </div>
         </Container>
       </section>
+
+      <section className="section-space-tight bg-[var(--color-surface)]">
+        <Container className="grid gap-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)]">
+          <div className="space-y-3">
+            <h2 className="text-display-sm">{safeLocale === "es" ? "Ejemplos de nuestro enfoque técnico" : "Examples of our engineering approach"}</h2>
+            <p className="text-body-sm text-[var(--color-muted-foreground)]">
+              {safeLocale === "es" ? "Un despliegue real de nuestro fundador y una guía para decidir cómo operar contenedores en AWS." : "A live deployment by our founder and a guide to choosing how to operate containers on AWS."}
+            </p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Link className="rounded-lg border border-[var(--color-border)] p-4 underline underline-offset-4 hover:border-[var(--color-primary)]" href={`https://jacobogonzalez.com${safeLocale === "es" ? "/es" : ""}/projects/aws-portfolio/`}>
+              {safeLocale === "es" ? "Despliegue con S3, CloudFront y CI/CD" : "Deployment with S3, CloudFront, and CI/CD"}
+            </Link>
+            <Link className="rounded-lg border border-[var(--color-border)] p-4 underline underline-offset-4 hover:border-[var(--color-primary)]" href={`https://jacobogonzalez.com${safeLocale === "es" ? "/es" : ""}/projects/ecs-vs-eks/`}>
+              {safeLocale === "es" ? "Cómo elegir entre ECS y EKS" : "How to choose between ECS and EKS"}
+            </Link>
+          </div>
+        </Container>
+      </section>
+
       <section className="section-space-tight border-t border-[var(--color-border)]">
         <Container className="space-y-12">
           <SectionHeading

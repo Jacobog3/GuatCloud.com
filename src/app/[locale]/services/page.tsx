@@ -56,8 +56,9 @@ export default async function ServicesPage({
             description={dictionary.servicesPage.catalogDescription}
           />
           <div className="grid gap-6 lg:grid-cols-2">
-            {dictionary.services.map((service) => (
-              <ServiceCard
+            {dictionary.services.map((service) => {
+              const slug = service.slug === "cicd-automation" ? "infrastructure-as-code" : service.slug;
+              return <ServiceCard
                 key={service.slug}
                 slug={service.slug}
                 icon={service.icon}
@@ -65,12 +66,12 @@ export default async function ServicesPage({
                 description={service.description}
                 bullets={service.bullets}
                 partnerLabel={service.partnerLabel}
-                detail={isServiceSlug(service.slug) ? {
-                  href: localizedPath(safeLocale, `/services/${service.slug}`),
+                detail={isServiceSlug(slug) ? {
+                  href: localizedPath(safeLocale, `/services/${slug}`),
                   label: safeLocale === "es" ? `Ver detalles de ${service.title}` : `Explore ${service.title}`
                 } : undefined}
-              />
-            ))}
+              />;
+            })}
           </div>
         </Container>
       </section>

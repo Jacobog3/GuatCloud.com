@@ -171,7 +171,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       home: {
         title: "Consultoría AWS y DevOps desde Guatemala",
         description:
-          "Consultoría de infraestructura cloud, DevOps y automatización para equipos que necesitan una base más clara, segura y mantenible, con profundidad fuerte en AWS, Terraform y CI/CD."
+          "Consultoría AWS desde Guatemala para migración cloud, DevOps, Terraform, seguridad, optimización de costos e infraestructura para datos e IA."
       },
       services: {
         title: "Servicios de AWS, Terraform y DevOps",
@@ -206,7 +206,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       eyebrow: "Infraestructura cloud · DevOps · Automatización",
       title: "Consultoría AWS y DevOps desde Guatemala",
       description:
-        "Diseñamos landing zones y modernizamos infraestructura en AWS. Implementamos Terraform y pipelines de CI/CD para que tu equipo pueda desplegar y operar cambios con claridad.",
+        "Ayudamos a equipos a migrar, desplegar y operar en AWS. Trabajamos en arquitectura, DevOps, seguridad, costos e infraestructura para datos e IA, con entregas que tu equipo puede mantener.",
       primaryCta: "Agendar consulta",
       secondaryCta: "Explorar servicios",
       highlightsTitle: "Encaja mejor si",
@@ -558,7 +558,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       eyebrow: "Cloud Infrastructure · DevOps · Automation",
       title: "AWS and DevOps consulting from Guatemala",
       description:
-        "We design AWS landing zones and modernize cloud infrastructure. We implement Terraform and CI/CD pipelines so your team can deploy and operate changes with clear ownership.",
+        "We help teams migrate, deploy, and operate on AWS. Our work covers architecture, DevOps, security, cost optimization, and infrastructure for data and AI, with handovers your team can maintain.",
       primaryCta: "Book a consultation",
       secondaryCta: "Explore services",
       highlightsTitle: "Best fit when",

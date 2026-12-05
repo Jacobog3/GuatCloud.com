@@ -30,11 +30,13 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function ServicePage({ params }: Props) {
   const { locale, service, content } = await resolveService(params);
-  const reference = service === "aws-consulting" ? "aws-portfolio" : "ecs-vs-eks";
-  const referencePath = locale === "es" ? `/es/projects/${reference}/` : `/projects/${reference}/`;
-  const referenceLabel = service === "aws-consulting"
-    ? (locale === "es" ? "Leer un caso de despliegue en AWS" : "Read an AWS deployment case study")
-    : (locale === "es" ? "Leer la guía de decisión ECS frente a EKS" : "Read the ECS versus EKS decision guide");
+  const reference = service === "devops-platform-engineering" ? "ecs-vs-eks"
+    : service === "aws-consulting" || service === "infrastructure-as-code" ? "aws-portfolio"
+    : undefined;
+  const referencePath = reference && `https://jacobogonzalez.com${locale === "es" ? "/es" : ""}/projects/${reference}/`;
+  const referenceLabel = reference === "ecs-vs-eks"
+    ? (locale === "es" ? "Leer la guía de decisión ECS frente a EKS" : "Read the ECS versus EKS decision guide")
+    : (locale === "es" ? "Ver un ejemplo de despliegue en AWS con CI/CD" : "See an AWS deployment example with CI/CD");
   const labels = locale === "es"
     ? {
         services: "Servicios",
@@ -69,9 +71,9 @@ export default async function ServicePage({ params }: Props) {
           <div className="space-y-3 border-t border-[var(--color-border)] pt-6">
             <h2 className="text-title">{content.exampleTitle}</h2>
             <p className="text-body text-[var(--color-muted-foreground)]">{content.example}</p>
-            <Link className="text-body-sm font-semibold underline underline-offset-4" href={`https://jacobogonzalez.com${referencePath}`}>
+            {referencePath && <Link className="text-body-sm font-semibold underline underline-offset-4" href={referencePath}>
               {referenceLabel}
-            </Link>
+            </Link>}
           </div>
           <div className="flex flex-wrap gap-4">
             <Button asChild><Link href={localizedPath(locale, "/contact")}>{labels.contact}</Link></Button>
